@@ -1,0 +1,45 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#F4F1EA;color:#1A1A1A;font-family:Inter,sans-serif;overflow:hidden;}
+.clip{position:absolute;inset:0;padding:100px 140px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+.hero{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;}
+.body{font-size:34px;line-height:1.25;}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:32px;letter-spacing:.01em;}
+.grey{color:#6B6459;}
+.red{color:#C0392B;}
+.sheet{background:#FFFDF8;border:2px solid #D8D2C6;box-shadow:0 10px 24px rgba(26,26,26,.10);}
+
+#s11-title{position:absolute;left:140px;top:70px;font-size:62px;}
+#s11-list{position:absolute;left:140px;top:190px;width:1640px;}
+.s11row{display:flex;align-items:center;gap:34px;height:180px;border-bottom:3px solid #1A1A1A;padding:0 20px;}
+.s11l{font-family:"Archivo Black",sans-serif;font-size:120px;line-height:1;width:120px;}
+.s11name{font-family:"IBM Plex Mono",monospace;font-size:30px;color:#C0392B;margin-bottom:12px;}
+.s11items{font-size:36px;line-height:1.15;}
+#s11-end{position:absolute;left:140px;top:940px;font-size:36px;font-weight:700;}
+#s11-rule{position:absolute;left:140px;top:1000px;width:1000px;height:5px;background:#C0392B;}
+</style>
+<div id="root" data-composition-id="s11" data-width="1920" data-height="1080">
+
+<div id="s11-clip" class="clip" data-start="0" data-duration="8.701" data-track-index="0">
+  <div id="s11-title" class="hero">Prioritise with MoSCoW</div>
+  <div id="s11-list"><div id="s11-0" class="s11row"><div class="s11l">M</div><div class="s11c"><div class="s11name">MUST HAVE</div><div class="s11items">Registration · Product listings · Browsing</div></div></div><div id="s11-1" class="s11row"><div class="s11l">S</div><div class="s11c"><div class="s11name">SHOULD HAVE</div><div class="s11items">Search filters · Listing reports</div></div></div><div id="s11-2" class="s11row"><div class="s11l">C</div><div class="s11c"><div class="s11name">COULD HAVE</div><div class="s11items">Ratings · Featured listings</div></div></div><div id="s11-3" class="s11row"><div class="s11l">W</div><div class="s11c"><div class="s11name">WON'T HAVE THIS RELEASE</div><div class="s11items">AI recommendations · Delivery fleet management</div></div></div></div>
+  <div id="s11-end">Right product first, not the biggest.</div>
+  <div id="s11-rule"></div>
+</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s11-title",{opacity:1,y:18},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0);
+[0,1,2,3].forEach(function(i){
+  tl.fromTo("#s11-"+i+" .s11l",{opacity:0,x:-30},{opacity:1,x:0,duration:0.3,ease:"power3.out"},0.9+i*1.4);
+  tl.fromTo("#s11-"+i+" .s11c",{opacity:0,x:30},{opacity:1,x:0,duration:0.3,ease:"power3.out"},1.05+i*1.4);
+});
+tl.fromTo("#s11-end",{opacity:0},{opacity:1,duration:0.4},4.6);
+tl.fromTo("#s11-rule",{scaleX:0},{scaleX:1,duration:0.7,ease:"power2.out",transformOrigin:"left center"},6.9);
+
+window.__timelines["s11"] = tl;
+</script>
+</template>

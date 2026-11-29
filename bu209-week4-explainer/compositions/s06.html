@@ -1,0 +1,42 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#F4F1EA;color:#1A1A1A;font-family:Inter,sans-serif;overflow:hidden;}
+.clip{position:absolute;inset:0;padding:100px 140px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+.hero{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;}
+.body{font-size:34px;line-height:1.25;}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:32px;letter-spacing:.01em;}
+.grey{color:#6B6459;}
+.red{color:#C0392B;}
+.sheet{background:#FFFDF8;border:2px solid #D8D2C6;box-shadow:0 10px 24px rgba(26,26,26,.10);}
+
+#s6-title{position:absolute;left:140px;top:80px;font-size:66px;}
+#s6-sheet{position:absolute;left:140px;top:190px;width:1640px;height:740px;padding:30px 50px;}
+#s6-margin{position:absolute;left:196px;top:210px;width:4px;height:700px;background:#C0392B;}
+.s6grp{position:relative;margin:0 0 26px 0;padding:20px 30px;border-bottom:2px solid #D8D2C6;}
+.s6lab{font-family:"IBM Plex Mono",monospace;font-size:30px;color:#C0392B;margin-bottom:8px;}
+.s6q{font-size:34px;line-height:1.18;}
+#s6-end{position:absolute;left:140px;top:950px;font-size:40px;color:#C0392B;font-weight:700;}
+</style>
+<div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
+
+<div id="s06-clip" class="clip" data-start="0" data-duration="8.362" data-track-index="0">
+  <div id="s6-title" class="hero">Interview to uncover requirements</div>
+  <div id="s6-sheet" class="sheet"><div id="s6-0" class="s6grp"><div class="s6lab">BUSINESS</div><div class="s6q">What problem are we solving? · How will we make revenue?</div></div><div id="s6-1" class="s6grp"><div class="s6lab">USERS</div><div class="s6q">Must students have a university email? · Can one student buy and sell?</div></div><div id="s6-2" class="s6grp"><div class="s6lab">PRODUCT</div><div class="s6q">Can sellers upload images? · Can users report suspicious items?</div></div><div id="s6-3" class="s6grp"><div class="s6lab">TRANSACTIONS</div><div class="s6q">Will payments be in the app? · Who handles delivery and disputes?</div></div></div>
+  <div id="s6-margin"></div>
+  <div id="s6-end">Not assumptions.</div>
+</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s6-title",{opacity:1,y:18},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0);
+tl.fromTo("#s6-sheet",{opacity:0},{opacity:1,duration:0.3},0.5);
+tl.fromTo("#s6-margin",{scaleY:0},{scaleY:1,duration:0.5,ease:"power2.out",transformOrigin:"top center"},0.7);
+[0,1,2,3].forEach(function(i){ tl.fromTo("#s6-"+i,{opacity:0,x:26},{opacity:1,x:0,duration:0.3,ease:"power3.out"},1.3+i*1.3); });
+tl.fromTo("#s6-end",{opacity:0,scale:0.9},{opacity:1,scale:1,duration:0.35,ease:"power3.out"},6.6);
+
+window.__timelines["s06"] = tl;
+</script>
+</template>

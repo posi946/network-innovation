@@ -1,0 +1,50 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#F4F1EA;color:#1A1A1A;font-family:Inter,sans-serif;overflow:hidden;}
+.clip{position:absolute;inset:0;padding:100px 140px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+.hero{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;}
+.body{font-size:34px;line-height:1.25;}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:32px;letter-spacing:.01em;}
+.grey{color:#6B6459;}
+.red{color:#C0392B;}
+.sheet{background:#FFFDF8;border:2px solid #D8D2C6;box-shadow:0 10px 24px rgba(26,26,26,.10);}
+
+#s10-title{position:absolute;left:140px;top:70px;font-size:62px;}
+#s10-table{position:absolute;left:140px;top:180px;width:1080px;height:800px;padding:26px 34px;}
+.s10row{font-size:30px;padding:12px 0;border-bottom:2px solid #D8D2C6;}
+#s10-side{position:absolute;left:1260px;top:180px;width:520px;}
+.s10card{background:#FFFDF8;border:2px solid #D8D2C6;padding:28px 30px;margin-bottom:26px;}
+.s10lab{font-family:"IBM Plex Mono",monospace;font-size:28px;color:#C0392B;margin-bottom:14px;}
+.s10big{font-family:"Archivo Black",sans-serif;font-size:44px;line-height:1.1;}
+.s10sub{font-size:28px;color:#6B6459;margin-top:12px;line-height:1.15;}
+#s10-done{position:absolute;left:1260px;top:830px;font-size:30px;color:#6B6459;}
+</style>
+<div id="root" data-composition-id="s10" data-width="1920" data-height="1080">
+
+<div id="s10-clip" class="clip" data-start="0" data-duration="9.204" data-track-index="0">
+  <div id="s10-title" class="hero">What it does · how well it does it</div>
+  <div id="s10-table" class="sheet"><div id="s10-r0" class="s10row">FR-01  Register and log in</div><div id="s10-r1" class="s10row">FR-02  Create a listing</div><div id="s10-r2" class="s10row">FR-03  Edit a listing</div><div id="s10-r3" class="s10row">FR-04  Browse products</div><div id="s10-r4" class="s10row">FR-05  Search by keyword and category</div><div id="s10-r5" class="s10row">FR-06  Contact sellers</div><div id="s10-r6" class="s10row">FR-07  Mark products as sold</div><div id="s10-r7" class="s10row">FR-08  Report suspicious listings</div><div id="s10-r8" class="s10row">FR-09  Administrators review reports</div></div>
+  <div id="s10-side">
+    <div id="s10-c1" class="s10card"><div class="s10lab">PERFORMANCE</div><div class="s10big">95% in 2 s</div><div class="s10sub">of searches, under agreed normal load</div></div>
+    <div id="s10-c2" class="s10card"><div class="s10lab">SECURITY</div><div class="s10big">No plain text</div><div class="s10sub">passwords must never be stored as plain text</div></div>
+  </div>
+  <div id="s10-done">Functional = what · Non-functional = how well</div>
+</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s10-title",{opacity:1,y:18},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0);
+tl.fromTo("#s10-table",{opacity:0},{opacity:1,duration:0.3},0.5);
+[0,1,2,3,4,5,6,7,8].forEach(function(i){
+  tl.fromTo("#s10-r"+i,{opacity:0,x:-16},{opacity:1,x:0,duration:0.22,ease:"power2.out"},0.9+i*0.42);
+});
+tl.fromTo("#s10-c1",{opacity:0,y:22},{opacity:1,y:0,duration:0.35,ease:"power3.out"},5.2);
+tl.fromTo("#s10-c2",{opacity:0,y:22},{opacity:1,y:0,duration:0.35,ease:"power3.out"},6.3);
+tl.fromTo("#s10-done",{opacity:0},{opacity:1,duration:0.3},7.3);
+
+window.__timelines["s10"] = tl;
+</script>
+</template>

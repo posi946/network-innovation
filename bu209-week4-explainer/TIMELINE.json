@@ -1,0 +1,213 @@
+{
+  "total": 141.93,
+  "scenes": [
+    {
+      "id": "s01",
+      "start": 0.0,
+      "dur": 7.399,
+      "vo": {
+        "n": 1,
+        "id": "vo01",
+        "file": "assets/audio/vo01.wav",
+        "text": "A client says: I want an app where students can buy and sell products. Is that enough to start coding? No.",
+        "words": 21,
+        "voice_duration": 6.649
+      }
+    },
+    {
+      "id": "s02",
+      "start": 7.399,
+      "dur": 8.173,
+      "vo": {
+        "n": 2,
+        "id": "vo02",
+        "file": "assets/audio/vo02.wav",
+        "text": "Before code, ask what problem, who uses it, what it does, what rules apply, and what the first version contains.",
+        "words": 20,
+        "voice_duration": 7.423
+      }
+    },
+    {
+      "id": "s03",
+      "start": 15.572,
+      "dur": 9.708,
+      "vo": {
+        "n": 3,
+        "id": "vo03",
+        "file": "assets/audio/vo03.wav",
+        "text": "On campus, students sell textbooks, clothes, laptops and snacks through WhatsApp groups and notice boards. There is no central marketplace.",
+        "words": 20,
+        "voice_duration": 8.958
+      }
+    },
+    {
+      "id": "s04",
+      "start": 25.28,
+      "dur": 8.877,
+      "vo": {
+        "n": 4,
+        "id": "vo04",
+        "file": "assets/audio/vo04.wav",
+        "text": "Campus Connect links student buyers and sellers. One student can be both; administrators, support and finance also have a stake.",
+        "words": 20,
+        "voice_duration": 8.127
+      }
+    },
+    {
+      "id": "s05",
+      "start": 34.157,
+      "dur": 9.257,
+      "vo": {
+        "n": 5,
+        "id": "vo05",
+        "file": "assets/audio/vo05.wav",
+        "text": "Interview the founder and students. Ask about the business, the users, the product and payments. Uncover requirements, not assumptions.",
+        "words": 19,
+        "voice_duration": 8.507
+      }
+    },
+    {
+      "id": "s06",
+      "start": 43.414,
+      "dur": 8.362,
+      "vo": {
+        "n": 6,
+        "id": "vo06",
+        "file": "assets/audio/vo06.wav",
+        "text": "Write the findings down. Separate confirmed decisions from open questions. Never document an assumption as an approved requirement.",
+        "words": 18,
+        "voice_duration": 7.612
+      }
+    },
+    {
+      "id": "s07",
+      "start": 51.776,
+      "dur": 8.51,
+      "vo": {
+        "n": 7,
+        "id": "vo07",
+        "file": "assets/audio/vo07.wav",
+        "text": "Business goals are what the organisation wants. User needs are what people want to do. Translate each need into a system requirement.",
+        "words": 22,
+        "voice_duration": 7.76
+      }
+    },
+    {
+      "id": "s08",
+      "start": 60.286,
+      "dur": 8.362,
+      "vo": {
+        "n": 8,
+        "id": "vo08",
+        "file": "assets/audio/vo08.wav",
+        "text": "Write user stories: as a seller, I want to upload a product so other students can discover it. Then define what done means.",
+        "words": 23,
+        "voice_duration": 7.612
+      }
+    },
+    {
+      "id": "s09",
+      "start": 68.648,
+      "dur": 9.21,
+      "vo": {
+        "n": 9,
+        "id": "vo09",
+        "file": "assets/audio/vo09.wav",
+        "text": "Acceptance criteria make done testable: authenticated seller, name, description, price above zero, and a clear error when invalid.",
+        "words": 18,
+        "voice_duration": 8.46
+      }
+    },
+    {
+      "id": "s10",
+      "start": 77.858,
+      "dur": 9.204,
+      "vo": {
+        "n": 10,
+        "id": "vo10",
+        "file": "assets/audio/vo10.wav",
+        "text": "Functional requirements say what the system does. Non-functional say how well: searches within two seconds, passwords never in plain text.",
+        "words": 20,
+        "voice_duration": 8.454
+      }
+    },
+    {
+      "id": "s11",
+      "start": 87.062,
+      "dur": 8.701,
+      "vo": {
+        "n": 11,
+        "id": "vo11",
+        "file": "assets/audio/vo11.wav",
+        "text": "Prioritise with MoSCoW. Must have registration and listings. Could have ratings. Won't have AI recommendations in this release.",
+        "words": 18,
+        "voice_duration": 7.951
+      }
+    },
+    {
+      "id": "s12",
+      "start": 95.763,
+      "dur": 9.57,
+      "vo": {
+        "n": 12,
+        "id": "vo12",
+        "file": "assets/audio/vo12.wav",
+        "text": "An MVP is deliberately limited, not unfinished: register, list, browse, view details, contact sellers and manage listings.",
+        "words": 17,
+        "voice_duration": 8.82
+      }
+    },
+    {
+      "id": "s13",
+      "start": 105.333,
+      "dur": 11.59,
+      "vo": {
+        "n": 13,
+        "id": "vo13",
+        "file": "assets/audio/vo13.wav",
+        "text": "Assemble a PRD: problem, goals, users, stakeholders, stories, requirements, scope, acceptance criteria, assumptions and open questions.",
+        "words": 16,
+        "voice_duration": 10.84
+      }
+    },
+    {
+      "id": "s14",
+      "start": 116.923,
+      "dur": 8.266,
+      "vo": {
+        "n": 14,
+        "id": "vo14",
+        "file": "assets/audio/vo14.wav",
+        "text": "Now the assignment: an extensive PRD for a real problem, built on deep research. AI-generated work gets zero.",
+        "words": 18,
+        "voice_duration": 7.516
+      }
+    },
+    {
+      "id": "s15",
+      "start": 125.189,
+      "dur": 10.388,
+      "vo": {
+        "n": 15,
+        "id": "vo15",
+        "file": "assets/audio/vo15.wav",
+        "text": "Strict format: the file P R D dot M D, in Markdown. Word and PDF get zero. Work in your team's branch; one person pushes one copy.",
+        "words": 27,
+        "voice_duration": 9.638
+      }
+    },
+    {
+      "id": "s16",
+      "start": 135.577,
+      "dur": 6.353,
+      "vo": {
+        "n": 16,
+        "id": "vo16",
+        "file": "assets/audio/vo16.wav",
+        "text": "Research the problem before choosing a language. Understand the problem before writing the solution.",
+        "words": 14,
+        "voice_duration": 5.603
+      }
+    }
+  ]
+}

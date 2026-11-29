@@ -1,0 +1,44 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#F4F1EA;color:#1A1A1A;font-family:Inter,sans-serif;overflow:hidden;}
+.clip{position:absolute;inset:0;padding:100px 140px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+.hero{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;}
+.body{font-size:34px;line-height:1.25;}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:32px;letter-spacing:.01em;}
+.grey{color:#6B6459;}
+.red{color:#C0392B;}
+.sheet{background:#FFFDF8;border:2px solid #D8D2C6;box-shadow:0 10px 24px rgba(26,26,26,.10);}
+
+#s5-title{position:absolute;left:140px;top:80px;font-size:66px;}
+#s5-core{position:absolute;left:760px;top:430px;width:400px;height:220px;display:flex;align-items:center;justify-content:center;
+  font-size:40px;text-align:center;}
+.s5tag{position:absolute;width:370px;padding:24px 28px;background:#FFFDF8;border:2px solid #D8D2C6;}
+.s5name{font-family:"Archivo Black",sans-serif;font-size:32px;margin-bottom:10px;}
+.s5line{font-size:30px;color:#6B6459;line-height:1.15;}
+#s5-a{left:150px;top:180px;}#s5-b{left:1400px;top:180px;}
+#s5-c{left:150px;top:680px;}#s5-d{left:1400px;top:680px;}
+#s5-e{left:775px;top:890px;width:600px;}
+</style>
+<div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
+
+<div id="s05-clip" class="clip" data-start="0" data-duration="9.257" data-track-index="0">
+  <div id="s5-title" class="hero">Who has a stake?</div>
+  <div id="s5-core" class="sheet hero">CAMPUS CONNECT</div>
+  <div id="s5-a" class="s5tag"><div class="s5name">FOUNDER</div><div class="s5line">Business growth</div></div><div id="s5-b" class="s5tag"><div class="s5name">STUDENT SELLERS</div><div class="s5line">List and manage products</div></div><div id="s5-c" class="s5tag"><div class="s5name">STUDENT BUYERS</div><div class="s5line">Discover affordable products</div></div><div id="s5-d" class="s5tag"><div class="s5name">ADMINISTRATORS</div><div class="s5line">Rules and accountability</div></div><div id="s5-e" class="s5tag"><div class="s5name">SUPPORT · FINANCE</div><div class="s5line">Reports · transactions</div></div>
+</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s5-title",{opacity:1,y:18},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0);
+tl.fromTo("#s5-core",{opacity:0,scale:0.9},{opacity:1,scale:1,duration:0.4,ease:"power3.out"},0.7);
+["a","b","c","d","e"].forEach(function(k,i){
+  tl.fromTo("#s5-"+k,{opacity:0,y:26},{opacity:1,y:0,duration:0.35,ease:"power3.out"},1.4+i*1.05);
+});
+tl.fromTo("#s5-e",{scale:1},{scale:1.03,duration:0.45,yoyo:true,repeat:1,ease:"power2.inOut"},6.3);
+
+window.__timelines["s05"] = tl;
+</script>
+</template>

@@ -1,0 +1,44 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#F4F1EA;color:#1A1A1A;font-family:Inter,sans-serif;overflow:hidden;}
+.clip{position:absolute;inset:0;padding:100px 140px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+.hero{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;}
+.body{font-size:34px;line-height:1.25;}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:32px;letter-spacing:.01em;}
+.grey{color:#6B6459;}
+.red{color:#C0392B;}
+.sheet{background:#FFFDF8;border:2px solid #D8D2C6;box-shadow:0 10px 24px rgba(26,26,26,.10);}
+
+#s13-title{position:absolute;left:140px;top:70px;font-size:62px;}
+#s13-sheet{position:absolute;left:140px;top:180px;width:1640px;height:740px;padding:46px 60px;}
+#s13-head{font-family:"Archivo Black",sans-serif;font-size:42px;border-bottom:4px solid #1A1A1A;padding-bottom:20px;margin-bottom:26px;}
+.s13col{display:inline-block;width:720px;vertical-align:top;}
+.s13sec{font-size:32px;padding:13px 0;border-bottom:2px solid #D8D2C6;}
+#s13-uline{position:absolute;left:200px;top:308px;width:1520px;height:4px;background:#C0392B;}
+</style>
+<div id="root" data-composition-id="s13" data-width="1920" data-height="1080">
+
+<div id="s13-clip" class="clip" data-start="0" data-duration="11.59" data-track-index="0">
+  <div id="s13-title" class="hero">One document the whole team shares</div>
+  <div id="s13-sheet" class="sheet">
+    <div id="s13-head">PRODUCT REQUIREMENTS DOCUMENT</div>
+    <div class="s13col"><div id="s13-l0" class="s13sec">Product overview</div><div id="s13-l1" class="s13sec">Problem statement</div><div id="s13-l2" class="s13sec">Business objectives</div><div id="s13-l3" class="s13sec">Target users</div><div id="s13-l4" class="s13sec">Stakeholders</div><div id="s13-l5" class="s13sec">User stories</div></div><div class="s13col" style="margin-left:60px;"><div id="s13-r0" class="s13sec">Functional requirements</div><div id="s13-r1" class="s13sec">Non-functional requirements</div><div id="s13-r2" class="s13sec">Scope and priorities</div><div id="s13-r3" class="s13sec">Acceptance criteria</div><div id="s13-r4" class="s13sec">Assumptions & open questions</div></div>
+  </div>
+  <div id="s13-uline"></div>
+</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s13-title",{opacity:1,y:18},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0);
+tl.fromTo("#s13-sheet",{opacity:0},{opacity:1,duration:0.3},0.5);
+tl.fromTo("#s13-head",{opacity:0,x:-20},{opacity:1,x:0,duration:0.3},0.9);
+[0,1,2,3,4,5].forEach(function(i){ tl.fromTo("#s13-l"+i,{opacity:0,y:14},{opacity:1,y:0,duration:0.25},1.3+i*0.8); });
+[0,1,2,3,4].forEach(function(i){ tl.fromTo("#s13-r"+i,{opacity:0,y:14},{opacity:1,y:0,duration:0.25},2.0+i*0.8); });
+tl.fromTo("#s13-uline",{scaleX:0},{scaleX:1,duration:0.65,ease:"power2.out",transformOrigin:"left center"},8.2);
+
+window.__timelines["s13"] = tl;
+</script>
+</template>

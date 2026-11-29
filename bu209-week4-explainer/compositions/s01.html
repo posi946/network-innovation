@@ -1,0 +1,41 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#F4F1EA;color:#1A1A1A;font-family:Inter,sans-serif;overflow:hidden;}
+.clip{position:absolute;inset:0;padding:100px 140px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+.hero{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;}
+.body{font-size:34px;line-height:1.25;}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:32px;letter-spacing:.01em;}
+.grey{color:#6B6459;}
+.red{color:#C0392B;}
+.sheet{background:#FFFDF8;border:2px solid #D8D2C6;box-shadow:0 10px 24px rgba(26,26,26,.10);}
+
+#s1-sheet{position:absolute;left:180px;top:200px;width:1560px;height:520px;padding:64px 76px;}
+#s1-text{font-size:74px;line-height:1.12;max-width:1380px;min-height:170px;}
+#s1-cursor{display:inline-block;width:5px;height:68px;background:#C0392B;vertical-align:-8px;margin-left:5px;}
+#s1-q{position:absolute;left:180px;top:790px;font-size:80px;}
+</style>
+<div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+
+<div id="s01-clip" class="clip" data-start="0" data-duration="7.399" data-track-index="0">
+  <div id="s1-sheet" class="sheet">
+    <div class="mono grey" style="margin-bottom:30px;">CLIENT BRIEF · WEEK 4</div>
+    <div id="s1-text" class="hero"><span id="s1-typetext">A client says: I w</span><span id="s1-cursor"></span></div>
+  </div>
+  <div id="s1-q" class="hero red">Is that enough to start coding? No.</div>
+</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const brief = "A client says: I want an app where students can buy and sell products.";
+const counter = { n: 14 };
+tl.to(counter, { n: brief.length, duration: 4.4, ease: "none",
+  onUpdate: function(){ document.getElementById("s1-typetext").textContent = brief.slice(0, Math.floor(counter.n)); } }, 0.35);
+tl.fromTo("#s1-cursor", { opacity: 1 }, { opacity: 0, duration: 0.28, repeat: 15, yoyo: true, ease: "none" }, 0.4);
+tl.fromTo("#s1-q", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 4.6);
+
+window.__timelines["s01"] = tl;
+</script>
+</template>

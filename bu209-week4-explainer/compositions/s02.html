@@ -1,0 +1,44 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#F4F1EA;color:#1A1A1A;font-family:Inter,sans-serif;overflow:hidden;}
+.clip{position:absolute;inset:0;padding:100px 140px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+.hero{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;}
+.body{font-size:34px;line-height:1.25;}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:32px;letter-spacing:.01em;}
+.grey{color:#6B6459;}
+.red{color:#C0392B;}
+.sheet{background:#FFFDF8;border:2px solid #D8D2C6;box-shadow:0 10px 24px rgba(26,26,26,.10);}
+
+#s2-title{position:absolute;left:140px;top:100px;font-size:70px;}
+.s2row{position:absolute;height:112px;display:flex;align-items:center;gap:28px;padding:0 36px;
+  background:#FFFDF8;border-left:8px solid #C0392B;font-size:40px;font-weight:600;}
+.s2num{font-family:"IBM Plex Mono",monospace;font-size:34px;color:#C0392B;}
+#s2-r0{left:150px;top:270px;width:1500px;}
+#s2-r1{left:220px;top:392px;width:1430px;}
+#s2-r2{left:290px;top:514px;width:1360px;}
+#s2-r3{left:360px;top:636px;width:1290px;}
+#s2-r4{left:430px;top:758px;width:1220px;}
+#s2-note{position:absolute;left:430px;top:910px;font-size:36px;}
+</style>
+<div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+
+<div id="s02-clip" class="clip" data-start="0" data-duration="8.173" data-track-index="0">
+  <div id="s2-title" class="hero">Before code, ask five questions</div>
+  <div id="s2-r0" class="s2row">What problem are we solving?</div><div id="s2-r1" class="s2row">Who will use the application?</div><div id="s2-r2" class="s2row">What should the application do?</div><div id="s2-r3" class="s2row">What rules should govern it?</div><div id="s2-r4" class="s2row">What is in the first version?</div>
+  <div id="s2-note" class="mono grey">PRODUCT DISCOVERY · REQUIREMENTS ENGINEERING</div>
+</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s2-title",{opacity:1,y:20},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0);
+[0,1,2,3,4].forEach(function(i){
+  tl.fromTo("#s2-r"+i,{opacity:0,x:-50},{opacity:1,x:0,duration:0.32,ease:"power3.out"},1.1+i*1.05);
+});
+tl.fromTo("#s2-note",{opacity:0},{opacity:1,duration:0.4},6.5);
+
+window.__timelines["s02"] = tl;
+</script>
+</template>

@@ -1,0 +1,53 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#F4F1EA;color:#1A1A1A;font-family:Inter,sans-serif;overflow:hidden;}
+.clip{position:absolute;inset:0;padding:100px 140px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+.hero{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;}
+.body{font-size:34px;line-height:1.25;}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:32px;letter-spacing:.01em;}
+.grey{color:#6B6459;}
+.red{color:#C0392B;}
+.sheet{background:#FFFDF8;border:2px solid #D8D2C6;box-shadow:0 10px 24px rgba(26,26,26,.10);}
+
+#s9-title{position:absolute;left:140px;top:70px;font-size:62px;}
+#s9-story{position:absolute;left:140px;top:175px;width:1640px;height:300px;padding:38px 46px;}
+.s9p{font-size:36px;line-height:1.25;}
+.s9em{font-family:"Archivo Black",sans-serif;}
+#s9-list{position:absolute;left:140px;top:520px;width:1640px;}
+.s9item{font-size:34px;padding:16px 0;border-bottom:2px solid #D8D2C6;display:flex;gap:20px;}
+.s9tk{color:#1A1A1A;font-weight:700;opacity:0;}
+</style>
+<div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+
+<div id="s09-clip" class="clip" data-start="0" data-duration="9.21" data-track-index="0">
+  <div id="s9-title" class="hero">A story says what; criteria say when it is done</div>
+  <div id="s9-story" class="sheet">
+    <div id="s9-p1" class="s9p"><span class="s9em">As a seller,</span></div>
+    <div id="s9-p2" class="s9p">I want to create a product listing</div>
+    <div id="s9-p3" class="s9p">so that other students can discover it.</div>
+  </div>
+  <div id="s9-list">
+    <div id="s9-i0" class="s9item"><span class="s9tk">✓</span>Seller must be authenticated</div>
+    <div id="s9-i1" class="s9item"><span class="s9tk">✓</span>Name and description provided</div>
+    <div id="s9-i2" class="s9item"><span class="s9tk">✓</span>Price valid and greater than zero</div>
+    <div id="s9-i3" class="s9item"><span class="s9tk">✓</span>Invalid submissions get a clear error</div>
+    <div id="s9-i4" class="s9item"><span class="s9tk">✓</span>Listings appear under agreed rules</div>
+  </div>
+</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s9-title",{opacity:1,y:18},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0);
+tl.fromTo("#s9-story",{opacity:0},{opacity:1,duration:0.3},0.5);
+[1,2,3].forEach(function(i){ tl.fromTo("#s9-p"+i,{opacity:0,x:-24},{opacity:1,x:0,duration:0.32,ease:"power3.out"},1.1+i*0.9); });
+[0,1,2,3,4].forEach(function(i){
+  tl.fromTo("#s9-i"+i,{opacity:0},{opacity:1,duration:0.25},4.4+i*0.7);
+  tl.fromTo("#s9-i"+i+" .s9tk",{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.2,ease:"back.out(2)"},4.6+i*0.7);
+});
+
+window.__timelines["s09"] = tl;
+</script>
+</template>

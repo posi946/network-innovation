@@ -1,0 +1,38 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#F4F1EA;color:#1A1A1A;font-family:Inter,sans-serif;overflow:hidden;}
+.clip{position:absolute;inset:0;padding:100px 140px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+.hero{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;}
+.body{font-size:34px;line-height:1.25;}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:32px;letter-spacing:.01em;}
+.grey{color:#6B6459;}
+.red{color:#C0392B;}
+.sheet{background:#FFFDF8;border:2px solid #D8D2C6;box-shadow:0 10px 24px rgba(26,26,26,.10);}
+
+#s16-k{position:absolute;left:160px;top:300px;font-family:"IBM Plex Mono",monospace;font-size:34px;color:#6B6459;}
+#s16-line{position:absolute;left:160px;top:390px;width:1600px;height:6px;background:#C0392B;}
+#s16-main{position:absolute;left:160px;top:450px;font-size:94px;line-height:1.08;max-width:1580px;}
+#s16-end{position:absolute;left:160px;top:800px;font-size:38px;color:#6B6459;}
+</style>
+<div id="root" data-composition-id="s16" data-width="1920" data-height="1080">
+
+<div id="s16-clip" class="clip" data-start="0" data-duration="6.353" data-track-index="0">
+  <div id="s16-k">BU-209 · WEEK 4</div>
+  <div id="s16-line"></div>
+  <div id="s16-main" class="hero">Understand the problem before writing the solution.</div>
+  <div id="s16-end">Research first. Then choose a language.</div>
+</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s16-k",{opacity:1,y:10},{opacity:1,y:0,duration:0.4,ease:"power3.out"},0);
+tl.fromTo("#s16-line",{scaleX:0},{scaleX:1,duration:0.6,ease:"power2.out",transformOrigin:"left center"},0.2);
+tl.fromTo("#s16-main",{opacity:1,y:26},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0.05);
+tl.fromTo("#s16-end",{opacity:0},{opacity:1,duration:0.5},2.6);
+
+window.__timelines["s16"] = tl;
+</script>
+</template>

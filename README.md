@@ -41,6 +41,8 @@ The app runs as a static site: neural inference, search, and the assistant run c
 │   ├── frontend/         # Lex orb, voice loop, settings and styles (inside PlantGuard)
 │   ├── backend/          # FastAPI API, security, RAG, auth, routers and tests
 │   └── migrations/       # Initial SQL schema with RLS and pgvector
+├── build-plan-deck/      # 13-slide HyperFrames slideshow deck (daily build plan)
+├── bu209-week4-explainer/ # Narrated 2-min BU-209 Week 4 explainer (PRD assignment)
 ├── tests/
 │   └── test_plantguard.py
 ├── requirements.txt

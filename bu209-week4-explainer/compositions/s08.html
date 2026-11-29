@@ -1,0 +1,48 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#F4F1EA;color:#1A1A1A;font-family:Inter,sans-serif;overflow:hidden;}
+.clip{position:absolute;inset:0;padding:100px 140px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+.hero{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;}
+.body{font-size:34px;line-height:1.25;}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:32px;letter-spacing:.01em;}
+.grey{color:#6B6459;}
+.red{color:#C0392B;}
+.sheet{background:#FFFDF8;border:2px solid #D8D2C6;box-shadow:0 10px 24px rgba(26,26,26,.10);}
+
+#s8-title{position:absolute;left:140px;top:80px;font-size:66px;}
+#s8-goal{position:absolute;left:140px;top:210px;width:1640px;height:230px;padding:32px 42px;}
+#s8-need{position:absolute;left:140px;top:470px;width:1640px;height:230px;padding:32px 42px;}
+.s8lab{font-family:"IBM Plex Mono",monospace;font-size:30px;color:#6B6459;margin-bottom:18px;}
+.s8line{font-size:36px;line-height:1.2;}
+#s8-travel{position:absolute;left:180px;top:560px;width:1240px;font-size:36px;background:#FFFDF8;border-left:8px solid #C0392B;padding:16px 24px;}
+#s8-req{position:absolute;left:280px;top:790px;width:1360px;padding:32px 40px;background:#1A1A1A;color:#FFFDF8;font-size:36px;line-height:1.2;}
+</style>
+<div id="root" data-composition-id="s08" data-width="1920" data-height="1080">
+
+<div id="s08-clip" class="clip" data-start="0" data-duration="8.362" data-track-index="0">
+  <div id="s8-title" class="hero">From a need to a requirement</div>
+  <div id="s8-goal" class="sheet">
+    <div class="s8lab">BUSINESS GOAL</div>
+    <div class="s8line">Reduce fraudulent listings · Increase marketplace activity</div>
+  </div>
+  <div id="s8-need" class="sheet">
+    <div class="s8lab">USER NEED</div>
+  </div>
+  <div id="s8-travel">Find products without searching WhatsApp groups.</div>
+  <div id="s8-req">The system shall allow search by keyword and category.</div>
+</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s8-title",{opacity:1,y:18},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0);
+tl.fromTo("#s8-goal",{opacity:0,y:18},{opacity:1,y:0,duration:0.35,ease:"power3.out"},0.8);
+tl.fromTo("#s8-need",{opacity:0,y:18},{opacity:1,y:0,duration:0.35,ease:"power3.out"},1.8);
+tl.fromTo("#s8-travel",{x:0,y:0,scale:1,opacity:0},{x:40,y:150,scale:0.95,opacity:1,duration:0.9,ease:"power2.inOut"},4.0);
+tl.fromTo("#s8-req",{opacity:0,y:24},{opacity:1,y:0,duration:0.4,ease:"power3.out"},4.9);
+
+window.__timelines["s08"] = tl;
+</script>
+</template>

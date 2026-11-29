@@ -1,0 +1,56 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#F4F1EA;color:#1A1A1A;font-family:Inter,sans-serif;overflow:hidden;}
+.clip{position:absolute;inset:0;padding:100px 140px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+.hero{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;}
+.body{font-size:34px;line-height:1.25;}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:32px;letter-spacing:.01em;}
+.grey{color:#6B6459;}
+.red{color:#C0392B;}
+.sheet{background:#FFFDF8;border:2px solid #D8D2C6;box-shadow:0 10px 24px rgba(26,26,26,.10);}
+
+#s15-title{position:absolute;left:140px;top:80px;font-size:68px;}
+#s15-line{position:absolute;left:200px;top:500px;width:1520px;height:6px;background:#1A1A1A;}
+#s15-n0{position:absolute;left:190px;top:450px;width:110px;height:110px;border-radius:50%;background:#FFFDF8;border:6px solid #1A1A1A;}
+#s15-n1{position:absolute;left:900px;top:450px;width:110px;height:110px;border-radius:50%;background:#FFFDF8;border:6px solid #1A1A1A;}
+#s15-n2{position:absolute;left:1600px;top:450px;width:110px;height:110px;border-radius:50%;background:#C0392B;border:6px solid #C0392B;}
+#s15-file{position:absolute;left:200px;top:300px;padding:20px 30px;background:#1A1A1A;color:#FFFDF8;font-family:"IBM Plex Mono",monospace;font-size:38px;}
+#s15-lab0{position:absolute;left:140px;top:620px;font-size:30px;color:#6B6459;}
+#s15-lab1{position:absolute;left:860px;top:620px;font-size:30px;color:#6B6459;}
+#s15-lab2{position:absolute;left:1450px;top:620px;font-size:30px;color:#C0392B;}
+#s15-end{position:absolute;left:140px;top:780px;font-family:"Archivo Black",sans-serif;font-size:66px;}
+#s15-sub{position:absolute;left:140px;top:890px;font-size:36px;color:#6B6459;}
+#s15-rule{position:absolute;left:140px;top:860px;width:1640px;height:5px;background:#C0392B;}
+</style>
+<div id="root" data-composition-id="s15" data-width="1920" data-height="1080">
+
+<div id="s15-clip" class="clip" data-start="0" data-duration="10.388" data-track-index="0">
+  <div id="s15-title" class="hero">One branch · one person · one copy</div>
+  <div id="s15-line"></div>
+  <div id="s15-n0"></div><div id="s15-n1"></div><div id="s15-n2"></div>
+  <div id="s15-file">PRD.md</div>
+  <div id="s15-lab0">work in your team's branch</div>
+  <div id="s15-lab1">one teammate pushes</div>
+  <div id="s15-lab2">instructor marks on GitHub</div>
+  <div id="s15-end">ONE PUSH. ONE COPY.</div>
+  <div id="s15-sub">No other team member should push the PRD.</div>
+  <div id="s15-rule"></div>
+</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s15-title",{opacity:1,y:18},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0);
+tl.fromTo("#s15-line",{scaleX:0},{scaleX:1,duration:0.8,ease:"power2.out",transformOrigin:"left center"},0.7);
+["n0","n1","n2"].forEach(function(k,i){ tl.fromTo("#s15-"+k,{opacity:0,scale:0.4},{opacity:1,scale:1,duration:0.3,ease:"back.out(2)"},1.0+i*1.0); });
+tl.fromTo("#s15-file",{x:0,y:0},{x:1400,y:0,duration:2.2,ease:"power2.inOut"},2.2);
+[0,1,2].forEach(function(i){ tl.fromTo("#s15-lab"+i,{opacity:0},{opacity:1,duration:0.3},1.4+i*1.0); });
+tl.fromTo("#s15-end",{opacity:0,y:22},{opacity:1,y:0,duration:0.4,ease:"power3.out"},5.3);
+tl.fromTo("#s15-sub",{opacity:0},{opacity:1,duration:0.35},6.5);
+tl.fromTo("#s15-rule",{scaleX:0},{scaleX:1,duration:0.7,ease:"power2.out",transformOrigin:"left center"},8.1);
+
+window.__timelines["s15"] = tl;
+</script>
+</template>
